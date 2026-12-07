@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -81,7 +81,7 @@ describe('publish manifests', () => {
       expect(manifest.repository).toBe('https://github.com/workast/mcp');
       expect(manifest.license).toBe('MIT');
       expect(manifest.keywords).toEqual(keywords);
-      expect(manifest.icon).toBe('./assets/logo.png');
+      expect(manifest).not.toHaveProperty('icon');
       expect(manifest.documentationUrl).toBe('https://www.workast.com/help/');
       expect(manifest.supportUrl).toBe('https://www.workast.com/help/article/something-not-working/');
       expect(manifest.privacyPolicyUrl).toBe('https://www.workast.com/privacy-policy/');
@@ -138,7 +138,7 @@ describe('publish manifests', () => {
       expect(manifest.repository).toBe('https://github.com/workast/mcp');
       expect(manifest.license).toBe('MIT');
       expect(manifest.keywords).toEqual(keywords);
-      expect(manifest.logo).toBe('assets/logo.png');
+      expect(manifest.logo).toBe('https://cdn.workast.io/avatar.png');
       expect(manifest).not.toHaveProperty('mcpServers');
     });
   });
@@ -167,14 +167,22 @@ describe('publish manifests', () => {
     });
   });
 
-  describe('plugin/assets/logo.png', () => {
+  describe('assets/logo.png', () => {
     it('is a PNG file', () => {
-      const logo = readFileSync(join(process.cwd(), 'plugin/assets/logo.png'));
+      const logo = readFileSync(join(process.cwd(), 'assets/logo.png'));
 
       expect(Array.from(logo.subarray(0, 8))).toEqual([
         0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
       ]);
       expect(logo.byteLength).toBeGreaterThan(8);
+    });
+  });
+
+  describe('plugin folder', () => {
+    it('ships no image or font files for the Claude plugin directory', () => {
+      const files = readdirSync(join(process.cwd(), 'plugin'), { recursive: true, encoding: 'utf8' });
+
+      expect(files.filter((file) => /\.(png|jpe?g|gif|webp|ico|svg|ttf|otf|woff2?)$/i.test(file))).toEqual([]);
     });
   });
 });
