@@ -9,5 +9,5 @@
   "repository": "https://github.com/workast/mcp",
   "license": "MIT",
   "keywords": ["workast", "tasks", "projects", "documents", "agents"],
-  "logo": "assets/logo.png"
+  "logo": "https://cdn.workast.io/avatar.png"
 }

@@ -1,6 +1,6 @@
 # Workast
 
-![Workast](assets/logo.png)
+![Workast](https://cdn.workast.io/avatar.png)
 
 Organize work with your team and agents. Manage tasks, projects, and documents in the spaces your team already uses.
 

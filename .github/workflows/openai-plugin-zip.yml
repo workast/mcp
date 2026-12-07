@@ -25,7 +25,7 @@ jobs:
           version=$(jq -r '.version' plugin/plugin.json)
           stage=$(mktemp -d)
           cp plugin/plugin.json plugin/mcp.json "$stage/"
-          cp -R plugin/skills plugin/assets "$stage/"
+          cp -R plugin/skills assets "$stage/"
           archive="$GITHUB_WORKSPACE/workast-openai-${version}.zip"
           (
             cd "$stage"
