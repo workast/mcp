@@ -3,7 +3,7 @@
   "name": "com.workast.mcp/mcp",
   "title": "Workast",
   "description": "Organize work with your team and agents. Manage tasks, projects and documents.",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "websiteUrl": "https://www.workast.com",
   "repository": {
     "url": "https://github.com/workast/mcp",
