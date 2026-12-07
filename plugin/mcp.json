@@ -3,17 +3,7 @@
   "mcpServers": {
     "workast": {
       "type": "streamable-http",
-      "url": "https://mcp.workast.com/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://mcp.workast.com/mcp"
     }
   }
 }
